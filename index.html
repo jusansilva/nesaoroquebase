@@ -1,0 +1,273 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Núcleo Esportivo São Roque Base</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header-moderno">
+        <div class="header-logo-titulo">
+            <img src="logo.png" alt="Logo Núcleo Esportivo" class="logo-header">
+            <h1>Núcleo Esportivo São Roque Base</h1>
+        </div>
+        <nav>
+            <ul>
+                <li onclick="showSection('home')">Início</li>
+                <li onclick="showSection('time')">Sobre o Núcleo</li>
+                <li onclick="showSection('atletas')">Atletas</li>
+                <li onclick="showSection('destaques')">Destaques</li>
+                <li onclick="showSection('campeonatos')">Competições</li>
+                <li onclick="showSection('galeria')">Galeria</li>
+                <li onclick="showSection('socio')">Seja Sócio</li>
+                <li onclick="showSection('doacoes')">Doações</li>
+                <li onclick="showSection('contato')">Contato</li>
+                <li onclick="showSection('gestor')">Gestor</li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="active">
+            <h2>Bem-vindo ao Núcleo Esportivo São Roque Base</h2>
+            <p>Desenvolvemos talentos e promovemos valores através do esporte. Conheça nossos projetos, atletas e conquistas!</p>
+        </section>
+
+        <section id="time">
+            <div class="meia-tela">
+                <div class="descricao">
+                    <h2>Sobre o Núcleo</h2>
+                    <p>
+                        O Núcleo Esportivo São Roque Base tem como missão formar jovens atletas, incentivando o trabalho em equipe, disciplina e respeito.<br>
+                        Nossa equipe técnica é dedicada ao desenvolvimento esportivo e pessoal dos participantes.<br>
+                        Venha fazer parte desse projeto e transformar vidas através do esporte!
+                    </p>
+                </div>
+                <div class="imagem">
+                    <img src="logo.png" alt="Núcleo Esportivo São Roque Base">
+                </div>
+            </div>
+        </section>
+
+        <section id="atletas">
+            <h2>Atletas</h2>
+            <div class="grid" id="cardsAtletas"></div>
+        </section>
+
+        <section id="destaques">
+            <h2>Destaques</h2>
+            <p>João Silva foi eleito o atleta da semana pelo seu desempenho e dedicação nos treinos e jogos.</p>
+        </section>
+
+        <section id="campeonatos">
+            <h2>Competições</h2>
+            <p>Acompanhe nosso calendário de jogos, resultados e classificação dos campeonatos em que participamos.</p>
+        </section>
+
+        <section id="galeria">
+            <h2>Galeria de Fotos</h2>
+            <p>Confira fotos dos nossos eventos, treinos e competições. Momentos especiais registrados para nossa comunidade esportiva.</p>
+        </section>
+
+        <section id="socio">
+            <h2>Seja Sócio</h2>
+            <p>Associe-se ao Núcleo Esportivo São Roque Base e ajude a fortalecer o esporte local. Oferecemos benefícios exclusivos para sócios.</p>
+        </section>
+
+        <section id="doacoes">
+            <div class="meia-tela">
+                <div class="descricao">
+                    <h2>Doações</h2>
+                    <p>Contribua com qualquer valor e apoie nossos projetos esportivos e sociais. Sua ajuda faz a diferença!</p>
+                    <p>Escaneie o QR Code ao lado para doar via PIX.</p>
+                </div>
+                <div class="imagem" style="display: block;">
+                    <p><h3>Doe e ajude o projeto</h3></p>
+                    <p><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=chavepix@exemplo.com" alt="QR Code PIX" /></p>
+                    <p style="margin-top:8px;">Chave PIX: chavepix@exemplo.com</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato">
+            <h2>Contato</h2>
+            <form class="form-centro">
+                <input type="text" placeholder="Nome">
+                <input type="email" placeholder="E-mail">
+                <textarea placeholder="Mensagem"></textarea>
+                <button>Enviar</button>
+            </form>
+        </section>
+
+        <section id="gestor">
+            <h2>Área do Gestor</h2>
+            <form id="formAtleta" class="form-centro" enctype="multipart/form-data">
+                <input type="hidden" id="idAtleta">
+                <input type="text" id="nomeAtleta" placeholder="Nome do atleta" required>
+                <input type="text" id="posicaoAtleta" placeholder="Posição" required>
+                <input type="number" id="idadeAtleta" placeholder="Idade" required min="1">
+                <input type="number" id="golsAtleta" placeholder="Gols" required min="0">
+                <input type="file" id="imagemAtleta" accept="image/*">
+                <button type="submit">Cadastrar Atleta</button>
+            </form>
+            <h3>Atletas Cadastrados</h3>
+            <ul id="listaAtletas"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Núcleo Esportivo São Roque Base</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+let db;
+const dbName = "AtletasDB";
+const storeName = "atletas";
+
+// Abrir/criar o banco
+function openDB() {
+    const request = indexedDB.open(dbName, 1);
+    request.onupgradeneeded = function(e) {
+        db = e.target.result;
+        if (!db.objectStoreNames.contains(storeName)) {
+            db.createObjectStore(storeName, { keyPath: "id", autoIncrement: true });
+        }
+    };
+    request.onsuccess = function(e) {
+        db = e.target.result;
+        renderAtletas();
+    };
+    request.onerror = function(e) {
+        console.error("Erro ao abrir IndexedDB", e);
+    };
+}
+
+// Adicionar atleta
+function addAtleta(atleta) {
+    const tx = db.transaction([storeName], "readwrite");
+    const store = tx.objectStore(storeName);
+    store.add(atleta);
+    tx.oncomplete = renderAtletas;
+}
+
+// Buscar e renderizar atletas
+function renderAtletas() {
+    const cards = document.getElementById('cardsAtletas');
+    cards.innerHTML = "";
+    const lista = document.getElementById('listaAtletas');
+    if (lista) lista.innerHTML = "";
+    const tx = db.transaction([storeName], "readonly");
+    const store = tx.objectStore(storeName);
+    const request = store.openCursor();
+    request.onsuccess = function(e) {
+        const cursor = e.target.result;
+        if (cursor) {
+            const atleta = cursor.value;
+            // Card moderno na seção de atletas
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <img src="${atleta.imgSrc}" alt="${atleta.nome}" style="width:100px;border-radius:8px;margin-bottom:8px;">
+                <h3>${atleta.nome}</h3>
+                <p>Posição: ${atleta.posicao}</p>
+                <p>Idade: ${atleta.idade}</p>
+                <p>Gols: ${atleta.gols}</p>
+            `;
+            cards.appendChild(card);
+
+            // Item simples na lista do gestor
+            if (lista) {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <img src="${atleta.imgSrc}" alt="${atleta.nome}" style="width:40px;border-radius:6px;margin-right:8px;vertical-align:middle;">
+                    <strong>${atleta.nome}</strong> | Posição: ${atleta.posicao} | Idade: ${atleta.idade} | Gols: ${atleta.gols}
+                    <button style="margin-left:10px;" onclick="editarAtleta(${atleta.id})">Editar</button>
+                `;
+                lista.appendChild(li);
+            }
+            cursor.continue();
+        }
+    };
+}
+
+// Função para carregar dados do atleta no formulário
+window.editarAtleta = function(id) {
+    const tx = db.transaction([storeName], "readonly");
+    const store = tx.objectStore(storeName);
+    const request = store.get(id);
+    request.onsuccess = function(e) {
+        const atleta = e.target.result;
+        document.getElementById('idAtleta').value = atleta.id;
+        document.getElementById('nomeAtleta').value = atleta.nome;
+        document.getElementById('posicaoAtleta').value = atleta.posicao;
+        document.getElementById('idadeAtleta').value = atleta.idade;
+        document.getElementById('golsAtleta').value = atleta.gols;
+        // Não é possível carregar a imagem no input file por segurança do navegador
+        showSection('gestor');
+    };
+}
+
+// Atualizar ou adicionar atleta
+document.getElementById('formAtleta').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const id = document.getElementById('idAtleta').value;
+    const nome = document.getElementById('nomeAtleta').value;
+    const posicao = document.getElementById('posicaoAtleta').value;
+    const idade = document.getElementById('idadeAtleta').value;
+    const gols = document.getElementById('golsAtleta').value;
+    const imagemInput = document.getElementById('imagemAtleta');
+
+    function salvar(imgSrc) {
+        if (id) {
+            // Atualizar atleta
+            const tx = db.transaction([storeName], "readwrite");
+            const store = tx.objectStore(storeName);
+            store.put({ id: Number(id), nome, posicao, idade, gols, imgSrc });
+            tx.oncomplete = function() {
+                renderAtletas();
+                document.getElementById('formAtleta').reset();
+                document.getElementById('idAtleta').value = "";
+                showSection('atletas');
+            };
+        } else {
+            // Adicionar novo atleta
+            addAtleta({ nome, posicao, idade, gols, imgSrc });
+            showSection('atletas');
+        }
+    }
+
+    if (imagemInput.files && imagemInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            salvar(e.target.result);
+        };
+        reader.readAsDataURL(imagemInput.files[0]);
+    } else if (id) {
+        // Se estiver editando e não enviar nova imagem, manter a antiga
+        const tx = db.transaction([storeName], "readonly");
+        const store = tx.objectStore(storeName);
+        const request = store.get(Number(id));
+        request.onsuccess = function(e) {
+            const atleta = e.target.result;
+            salvar(atleta.imgSrc);
+        };
+    } else {
+        salvar('logo.png'); // Usa logo.png como imagem padrão
+    }
+});
+
+// Função para mostrar a seção desejada
+function showSection(id) {
+    document.querySelectorAll('main section').forEach(sec => sec.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active');
+}
+
+// Inicializar banco ao carregar página
+openDB();
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* style.css */
+html, body {
+    height: 100%;
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #1a1a1a; /* preto */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #fff; /* letras brancas */
+}
+header {
+    background: linear-gradient(90deg, #b30000 60%, #222 100%);
+    color: #fff;
+    padding: 18px 0 8px 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+nav ul li {
+    margin: 0 10px;
+    cursor: pointer;
+    padding: 6px 14px;
+    background: #d32f2f; /* vermelho escuro */
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+nav ul li:hover {
+    background: #ff5252; /* vermelho claro */
+}
+main {
+    flex: 1;
+    padding: 20px;
+}
+section {
+    display: none;
+    text-align: center;
+}
+section.active {
+    display: block;
+}
+.grid {
+    display: flex;
+    gap: 10px;
+}
+.card {
+    background: #222; /* preto escuro */
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+input, textarea, button {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+button {
+    background: #b30000; /* vermelho */
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background: #d32f2f; /* vermelho escuro */
+}
+footer {
+    background: #b30000; /* vermelho */
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+}
+.meia-tela {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+.meia-tela .descricao {
+    flex: 1;
+    padding: 20px;
+}
+.meia-tela .imagem {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+.meia-tela img {
+    max-width: 220px;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+}
+.form-centro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 400px;
+    margin: 0 auto;
+    background: #222;
+    padding: 24px 16px;
+    border-radius: 10px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+}
+.form-centro input,
+.form-centro textarea,
+.form-centro button {
+    width: 100%;
+    margin-bottom: 12px;
+}
+h2, h3 {
+    text-align: center;
+}
+.header-logo-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+.logo-header {
+    height: 56px;
+    width: auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+.header-moderno h1 {
+    font-size: 2.1rem;
+    font-weight: bold;
+    margin: 0;
+    letter-spacing: 1px;
+}
